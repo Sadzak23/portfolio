@@ -6,28 +6,13 @@ import { ProjectCard } from "@/components/ProjectCard";
 export const Projects: FC = () => (
   <Section
     id="projects"
-    title="FEATURED PROJECTS"
-    preHeadline="PORTFOLIO"
-    desc="A selection of projects showcasing my expertise in building scalable, performant, and user-centric applications."
+    title="Selected work"
+    desc="Production apps for banks, government and clients."
   >
     <div className="projects">
-      {projects.map(
-        (
-          { title, description, image, techStack, liveUrl, sourceUrl },
-          index
-        ) => (
-          <ProjectCard
-            key={title}
-            title={title}
-            description={description}
-            image={image}
-            techStack={techStack}
-            liveUrl={liveUrl}
-            sourceUrl={sourceUrl}
-            index={index}
-          />
-        )
-      )}
+      {projects.map((project, index) => (
+        <ProjectCard key={project.title} {...project} index={index} />
+      ))}
     </div>
   </Section>
 );

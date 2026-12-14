@@ -5,6 +5,7 @@ export type Project = {
   techStack: string[];
   liveUrl?: string;
   sourceUrl?: string;
+  googlePlayUrl?: string;
 };
 
 export const projects: Project[] = [
@@ -13,7 +14,7 @@ export const projects: Project[] = [
     description:
       "The site you are currently visiting, designed with a focus on high performance and minimalist aesthetics. It is hosted on Vercel to ensure seamless deployment and optimized global delivery.",
     image: "/images/projects/portfolio.jpg",
-    techStack: ["Next.js", "TypeScript", "SCSS", "Node.js", "Webpack"],
+    techStack: ["Next.js", "TypeScript", "SCSS", "Framer Motion"],
     liveUrl: "https://alex.sadzak.net",
     sourceUrl: "https://github.com/Sadzak23/portfolio",
   },
@@ -39,6 +40,22 @@ export const projects: Project[] = [
     techStack: ["ReactNative", "Expo", "TypeScript", "TanStackQuery", "SCSS"],
   },
   {
+    title: "Memo Flip - Memory game",
+    description:
+      "A memory game for kids and adults that I designed and built on my own, from the UI to the Google Play release. It has a calm kids mode and a competitive mode with moves, time, stars and best scores, along with several tile sets, light and dark themes and two languages. I tuned animations and board rendering for smooth play on Android, generated all sound effects in code, and wrote a Python pipeline that turns AI-generated illustration grids into optimized WebP tiles.",
+    image: "/images/projects/memo-flip.webp",
+    techStack: [
+      "ReactNative",
+      "Expo",
+      "TypeScript",
+      "Reanimated",
+      "ExpoRouter",
+      "EAS",
+    ],
+    // TODO: replace with the real Google Play listing URL
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=TODO",
+  },
+  {
     title: "Truly Yours Catering",
     description:
       "A WordPress to Next.js migration focused on performance and speed. While following the client’s specific design, I developed a custom event price calculator that sends automated, accurate quotes directly to the user's email.",
@@ -47,38 +64,20 @@ export const projects: Project[] = [
     liveUrl: "https://www.trulyyourscateringco.com",
   },
   {
-    title: "Memory Game",
-    description:
-      "I built this game over a weekend for my daughter to play. It features three difficulty levels and four different tile sets to keep it engaging. The entire project was developed from scratch without any external libraries or AI tools, focusing on a clean, responsive design that works perfectly in both dark and light modes.",
-    image: "/images/projects/memory-game.jpg",
-    techStack: ["React", "TypeScript", "SCSS", "Vite"],
-    liveUrl: "https://memory-game.sadzak.net",
-    sourceUrl: "https://github.com/Sadzak23/memory-game",
-  },
-  {
-    title: "Pong game",
-    description:
-      "A logic-heavy project inspired by John Crickett’s coding challenge. It is currently a competitive local 2-player game where I implemented the entire game loop and ball physics using custom mathematical functions. Built without AI or external libraries, with an AI opponent planned for the future.",
-    image: "/images/projects/pong.jpg",
-    techStack: ["React", "TypeScript", "SCSS", "Vite"],
-    liveUrl: "https://pong-game.sadzak.net",
-    sourceUrl: "https://github.com/Sadzak23/pong",
-  },
-  //   {
-  //     title: "Fitness Tracking App",
-  //     description:
-  //       "Mobile-first fitness application with workout logging, progress visualization, and social features. Syncs with wearables and provides personalized training plans.",
-  //     image:
-  //       "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&h=450&fit=crop",
-  //     techStack: ["React Native", "TypeScript", "Node.js", "MongoDB"],
-  //     liveUrl: "#",
-  //   },
-  {
     title: "Design System Library",
     description:
       "Comprehensive component library, build from scratch, with 50+ accessible components, extensive documentation, and theming support. Used by the whole organization.",
     image:
       "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=450&fit=crop",
     techStack: ["React", "Storybook", "SCSS", "CSS Variables", "Rollup"],
+  },
+  {
+    title: "Pong game",
+    description:
+      "A logic-heavy project inspired by John Crickett’s coding challenge. It is currently a competitive local 2-player game where I implemented the entire game loop and ball physics using custom mathematical functions. Built without AI or external libraries.",
+    image: "/images/projects/pong.jpg",
+    techStack: ["React", "TypeScript", "SCSS", "Vite"],
+    liveUrl: "https://pong-game.sadzak.net",
+    sourceUrl: "https://github.com/Sadzak23/pong",
   },
 ];

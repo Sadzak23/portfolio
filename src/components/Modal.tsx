@@ -1,16 +1,15 @@
 "use client";
 
-import type { FC, ReactNode } from "react";
+import { useEffect, useId, useRef, type FC, type ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, type LucideIcon } from "lucide-react";
+import { X } from "lucide-react";
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
   title: string;
   description: string;
-  icon?: LucideIcon;
   children?: ReactNode;
 }
 
@@ -19,65 +18,78 @@ export const Modal: FC<Props> = ({
   onClose,
   title,
   description,
-  icon: Icon,
   children,
-}) => (
-  <AnimatePresence>
-    {isOpen && (
-      <>
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="modal__backdrop"
-          onClick={onClose}
-        />
+}) => {
+  const titleId = useId();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
-        {/* Modal */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          className="modal__container"
-        >
-          {/* Header */}
-          <div className="modal__header">
-            {Icon && (
-              <div className="modal__icon">
-                <Icon />
-              </div>
-            )}
-            <div className="flex center column">
-              <h2 className="modal__title">{title}</h2>
-              <p className="modal__subtitle c-primary">{description}</p>
-            </div>
-          </div>
+  useEffect(() => {
+    if (!isOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onCloseRef.current();
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      previouslyFocused?.focus();
+    };
+  }, [isOpen]);
 
-          {/* Close button */}
-          <button
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="modal__backdrop"
             onClick={onClose}
-            className="modal__close btn-ghost btn--icon"
+          />
+
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="modal__container"
           >
-            <X />
-          </button>
+            <div className="modal__header">
+              <div className="flex center column">
+                <h2 id={titleId} className="modal__title">
+                  {title}
+                </h2>
+                <p className="modal__subtitle">{description}</p>
+              </div>
+            </div>
 
-          {/* Content */}
-          <div className="modal__body">{children}</div>
-
-          {/* Footer */}
-          <div className="modal__footer">
-            <Button
-              label="Close"
+            <button
+              ref={closeRef}
               onClick={onClose}
-              variant="outlined"
-              size="s"
-            />
-          </div>
-        </motion.div>
-      </>
-    )}
-  </AnimatePresence>
-);
+              className="modal__close"
+              aria-label="Close"
+            >
+              <X aria-hidden />
+            </button>
+
+            <div className="modal__body">{children}</div>
+
+            <div className="modal__footer">
+              <Button label="Close" onClick={onClose} variant="outlined" size="s" />
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+};

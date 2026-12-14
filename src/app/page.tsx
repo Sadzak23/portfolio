@@ -1,19 +1,28 @@
 import { Header } from "@/components/header/Header";
 import { Footer } from "@/components/Footer";
-import { Hero } from "@/sections/hero/Hero";
-import { About } from "@/sections/about/About";
 import { ThemeBtn } from "@/components/ThemeBtn";
+import { Hero } from "@/sections/hero/Hero";
+import { Experience } from "@/sections/experience/Experience";
+import { Sentio } from "@/sections/sentio/Sentio";
 import { Projects } from "@/sections/projects/Projects";
+import { Approach } from "@/sections/approach/Approach";
+import { About } from "@/sections/about/About";
 import { Contact } from "@/sections/contact/Contact";
 
 const Home = () => (
   <div className="page">
+    <a href="#main" className="skip-link">
+      Skip to content
+    </a>
     <ThemeBtn />
     <Header />
-    <main>
+    <main id="main">
       <Hero />
-      <About />
+      <Experience />
+      <Sentio />
       <Projects />
+      <Approach />
+      <About />
       <Contact />
     </main>
     <Footer />

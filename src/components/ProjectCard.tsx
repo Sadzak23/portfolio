@@ -2,8 +2,7 @@
 
 import type { FC } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
-import { Button } from "@/components/Button";
+import { ExternalLink, Github, Play } from "lucide-react";
 
 interface ProjectCardProps {
   title: string;
@@ -12,6 +11,7 @@ interface ProjectCardProps {
   techStack: string[];
   liveUrl?: string;
   sourceUrl?: string;
+  googlePlayUrl?: string;
   index: number;
 }
 
@@ -22,6 +22,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({
   techStack,
   liveUrl,
   sourceUrl,
+  googlePlayUrl,
   index,
 }) => (
   <motion.div
@@ -32,12 +33,12 @@ export const ProjectCard: FC<ProjectCardProps> = ({
     className="project-card"
   >
     {/* Image Container */}
-    <img src={image} alt={title} className="project-card__image" />
+    <img src={image} alt="" loading="lazy" decoding="async" className="project-card__image" />
 
     {/* Content */}
     <div className="project-card__content">
       <div className="flex column gap-3 grow">
-        <h4>{title}</h4>
+        <h3>{title}</h3>
         <p className="project-card__description">{description}</p>
       </div>
       {/* Tech Stack Tags */}
@@ -51,13 +52,18 @@ export const ProjectCard: FC<ProjectCardProps> = ({
       {/* Actions */}
       <div className="flex gap-3">
         {sourceUrl && (
-          <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
-            <Button label="Code" icon={Github} size="s" variant="outlined" />
+          <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="button outlined s">
+            Code <Github aria-hidden />
           </a>
         )}
         {liveUrl && (
-          <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-            <Button label="Live Demo" icon={ExternalLink} size="s" />
+          <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="button solid s">
+            Live <ExternalLink aria-hidden />
+          </a>
+        )}
+        {googlePlayUrl && (
+          <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" className="button solid s">
+            Google Play <Play aria-hidden />
           </a>
         )}
       </div>

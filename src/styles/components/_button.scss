@@ -10,12 +10,17 @@ button {
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
   border: 1px solid var(--primary);
   font-weight: 600;
   text-wrap: nowrap;
   text-transform: uppercase;
   transition: all $transition-base;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
   width: fit-content;
   // Size
   &.s {
@@ -31,7 +36,7 @@ button {
   &.m {
     height: 3rem;
     font-size: 1rem;
-    padding: 0 3rem;
+    padding: 0 2rem;
     border-radius: $radius-lg;
     svg {
       width: 1.2rem;
@@ -54,21 +59,20 @@ button {
     color: #333;
   }
   &.outlined {
-    color: var(--primary);
-    background-color: var(--background);
+    color: var(--primary-text);
+    border-color: currentColor;
+    background-color: transparent;
   }
   &:not(:disabled) {
     &:hover {
       // transform: scale(1.05);
       &.solid {
         background-color: var(--primaryAlt);
-        box-shadow:
-          0px 0px 0px 0px rgba(0, 0, 0, 0),
-          0 0 30px rgba(var(--primaryRGB), 0.4);
+        box-shadow: 0 10px 24px -8px rgba(var(--primaryRGB), 0.55);
       }
       &.outlined {
         background-color: rgba(var(--primaryRGB), 0.1);
-        box-shadow: 0px 0px 20px rgba(var(--primaryRGB), 0.2);
+
       }
     }
     &:active {
@@ -81,6 +85,4 @@ button {
   }
 }
 
-html.dark .button.outlined {
-  background: none;
-}
+

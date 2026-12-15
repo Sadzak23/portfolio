@@ -1,6 +1,9 @@
+@use "@/styles/variables" as *;
+
 #projects {
-  background-color: var(--backgroundAlt);
   .projects {
+    max-width: $breakpoint-xl;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;

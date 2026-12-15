@@ -1,78 +1,156 @@
 @use "@/styles/mixins" as *;
 @use "@/styles/variables" as *;
 
-.hero-section {
+.hero {
   position: relative;
-  height: 100dvh;
-  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
   overflow: hidden;
-  transition: all $transition-base;
-  // img
-  background-image: url("/images/hero.webp");
-  background-attachment: fixed;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  .hero-overlay {
-    background: linear-gradient(
-      135deg,
-      rgba(var(--backgroundRGB), 0.85) 0%,
-      rgba(var(--backgroundRGB), 0.3) 50%,
-      rgba(var(--backgroundRGB), 0.75) 100%
-    );
+  isolation: isolate;
+
+  &__media {
+    position: absolute;
+    inset: 0 0 auto;
+    // Mobile: the portrait is a top block, the copy starts under the face
+    height: 64svh;
+    z-index: -2;
+    will-change: transform;
+    // Desktop: the portrait owns the right side, the copy the left
+    @include lg {
+      inset: 0 0 0 30%;
+      height: auto;
+    }
   }
-  .hero-content {
-    position: relative;
-    height: 100%;
+
+  &__image {
+    object-fit: cover;
+        object-position: 50% 20%;
+  }
+
+  // Mobile: face up top, copy over the dark lower half.
+  // Desktop: copy on the left, face on the right.
+  &__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      rgba(var(--backgroundRGB), 0) 0%,
+      rgba(var(--backgroundRGB), 0) 34svh,
+      rgba(var(--backgroundRGB), 1) 64svh
+    );
+    @include lg {
+      background:
+        linear-gradient(
+          to right,
+          rgba(var(--backgroundRGB), 1) 30%,
+          rgba(var(--backgroundRGB), 0.6) 42%,
+          rgba(var(--backgroundRGB), 0) 62%
+        ),
+        linear-gradient(to top, rgba(var(--backgroundRGB), 0.9) 0%, transparent 30%);
+    }
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: $breakpoint-xl;
+    margin: 0 auto;
+    padding: 46svh 1.5rem 2.5rem;
+    display: flex;
+    align-items: flex-end;
+    @include lg {
+      padding: 8rem 2rem 3rem;
+      align-items: center;
+    }
+  }
+
+  &__copy {
+    max-width: 38rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    .content {
-      display: flex;
-      flex-direction: column;
-      padding: 1rem;
-      gap: 16px;
-      .intro {
-        font-size: 1rem;
-        letter-spacing: 0.25em;
-        text-shadow:
-          -1px -1px 0 #333,
-          1px -1px 0 #333,
-          -1px 1px 0 #333,
-          1px 1px 0 #333;
-        @include md {
-          font-size: 1.2rem;
-        }
-      }
-      .desc {
-        font-size: 1rem;
-        color: var(--text-gray);
-        text-shadow:
-          -1px -1px 0 #333,
-          1px -1px 0 #333,
-          -1px 1px 0 #333,
-          1px 1px 0 #333;
-        @include md {
-          font-size: 1.2rem;
-        }
-        @include lg {
-          font-size: 1.5rem;
-        }
-      }
+    gap: 1.25rem;
+  }
+
+  &__role {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-text);
+    @include md {
+      font-size: 1.25rem;
     }
+  }
+
+  h1 {
+    color: var(--foreground);
+  }
+
+  &__pitch {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--foreground);
+    max-width: 34rem;
+    @include md {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__meta {
+    font-size: 0.875rem;
+    color: var(--foregroundAlt);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
   }
 }
 
-.scroll-indicator {
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  .scroll-content {
-    color: var(--text-gray);
-    animation: scroll-bounce 2s ease-in-out infinite;
-    &:hover {
-      color: var(--primary);
+// Proof band: numbers ride the bottom edge of the hero
+.proof {
+  margin: 0;
+  width: 100%;
+  max-width: $breakpoint-xl;
+  margin-inline: auto;
+  padding: 0 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  @include lg {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0 2rem 2.5rem;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    padding: 1.25rem 1rem 0 0;
+    border-top: 1px solid var(--line);
+    @include lg {
+      padding: 1.5rem 1.5rem 0 0;
     }
+  }
+
+  &__value {
+    margin: 0;
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    line-height: 0.9;
+    color: var(--primary-text);
+  }
+
+  &__unit {
+    font-size: 0.45em;
+    margin-left: 0.2em;
+    color: var(--foreground);
+  }
+
+  &__label {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--foregroundAlt);
+    max-width: 16rem;
   }
 }

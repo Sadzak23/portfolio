@@ -9,3 +9,21 @@
     opacity: 0.5;
   }
 }
+
+// Hero entrance in CSS: content paints with the HTML, no wait on hydration
+.rise {
+  animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}

@@ -2,21 +2,23 @@
 @use "@/styles/mixins" as *;
 
 .contact {
+  // Same container and left edge as the section heading, like every other section
   &__content {
-    max-width: 56rem;
+    max-width: $breakpoint-xl;
     margin: 0 auto;
     display: grid;
     gap: 3rem;
 
     @include lg {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 7fr 5fr;
+      gap: 5rem;
     }
   }
 
   &__info {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   &__info-card {

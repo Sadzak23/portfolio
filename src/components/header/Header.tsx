@@ -3,123 +3,108 @@
 import { useState, useEffect, type FC } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download } from "lucide-react";
-import { scrollToId } from "@/utils/baseUtils";
-import { cv } from "@/data/documents";
-import { Button } from "@/components/Button";
 import Image from "next/image";
+import { cv } from "@/data/documents";
+
+const navLinks = [
+  { label: "Experience", href: "#experience" },
+  { label: "Sentio", href: "#sentio" },
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
 
 export const Header: FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "About", href: "about" },
-    { label: "Projects", href: "projects" },
-    { label: "Contact", href: "contact" },
-  ];
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMobileMenuOpen]);
 
-  const handleNavClick = (href: string) => {
-    setIsMobileMenuOpen(false);
-    scrollToId(href);
-  };
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <>
-      <motion.nav
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className={`nav ${isScrolled ? "nav--scrolled" : ""}`}
-      >
-        <div className="nav__container">
-          {/* Logo */}
-          <button className="nav__logo" onClick={() => scrollToId("hero")}>
-            <Image src="/logo.svg" alt="Logo" width={60} height={40} />
-            ALEKSANDAR
-          </button>
+      <header className={`nav ${isScrolled ? "nav--scrolled" : ""}`}>
+        <nav className="nav__container" aria-label="Main">
+          <a className="nav__logo" href="#hero" aria-label="Aleksandar Sadžak, back to top">
+            <Image src="/logo.svg" alt="" width={60} height={40} priority />
+            <span>ALEKSANDAR</span>
+          </a>
 
-          {/* Desktop Navigation */}
-          <div className="nav__links">
+          <ul className="nav__links">
             {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleNavClick(link.href)}
-                className="nav__link"
-              >
-                {link.label}
-              </button>
+              <li key={link.href}>
+                <a href={link.href} className="nav__link">
+                  {link.label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Actions */}
           <div className="nav__actions">
-            <a
-              href={cv}
-              download
-              aria-label="Download CV"
-              className="nav__cv-btn"
-            >
-              <Button
-                label="CV"
-                icon={Download}
-                variant="outlined"
-                size="s"
-                type="button"
-              />
+            <a href={cv} download className="button outlined s nav__cv-btn">
+              CV <Download aria-hidden />
             </a>
             <button
               className="nav__mobile-toggle"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open menu"
+              aria-expanded={isMobileMenuOpen}
             >
-              <Menu />
+              <Menu aria-hidden />
             </button>
           </div>
-        </div>
-      </motion.nav>
+        </nav>
+      </header>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="nav__mobile-menu"
           >
             <button
               className="nav__mobile-close"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={closeMenu}
               aria-label="Close menu"
+              autoFocus
             >
-              <X />
+              <X aria-hidden />
             </button>
 
-            {navLinks.map((link, index) => (
-              <motion.button
-                key={link.label}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
-                onClick={() => handleNavClick(link.href)}
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
                 className="nav__mobile-link"
               >
                 {link.label}
-              </motion.button>
+              </a>
             ))}
 
-            <a href={cv} download>
-              <Button label="Download CV" icon={Download} />
+            <a href={cv} download className="button solid m">
+              Download CV <Download aria-hidden />
             </a>
           </motion.div>
         )}

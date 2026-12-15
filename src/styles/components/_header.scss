@@ -11,10 +11,12 @@
   transition: all $transition-base;
   border-bottom: 1px solid transparent;
 
-  &--scrolled {
+  // Light theme: the hero photo stays dark, so the bar gets its background from the start
+  &--scrolled,
+  .light & {
     background: rgba(var(--backgroundRGB), 0.8);
     backdrop-filter: blur(20px);
-    border-color: var(--border-color);
+    border-color: var(--line);
   }
 
   &__container {
@@ -55,6 +57,9 @@
   }
 
   &__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: none;
     align-items: center;
     gap: 2rem;

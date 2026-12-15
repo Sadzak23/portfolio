@@ -13,12 +13,12 @@ export const AboutModal: FC<Props> = ({ isOpen, setIsOpen }) => (
   <Modal
     isOpen={isOpen}
     onClose={() => setIsOpen(false)}
-    title="MY JOURNEY"
-    description="THE FULL STORY"
+    title="My journey"
+    description="The full story"
   >
     {story.map((section) => (
       <div key={section.title}>
-        <h4 className="story-modal__subtitle">{section.title}</h4>
+        <h3 className="story-modal__subtitle">{section.title}</h3>
         {/* Section Image */}
         {section.image && (
           <Image

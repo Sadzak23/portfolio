@@ -57,7 +57,7 @@ export const traits = [
   },
   {
     title: "Leadership",
-    text: "I grew a running club to 2,000+ members and ran a fitness studio with a team of 18 coaches, nutritionists, doctors and marketers, for 8 years.",
+    text: "I grew a running club to 2,000+ members and ran a fitness studio with a team of 18 coaches, nutritionists, doctors and marketers, for 8 years. For 7 years I also coordinated the Sport SIG (special interest group) of Mensa Serbia.",
     image: {
       src: "/images/tribe1.webp",
       alt: "Running Tribe members on a group run",
@@ -75,7 +75,7 @@ export const traits = [
   // },
   {
     title: "Communication",
-    text: "I've spoken about health and mental well-being on national TV (RTS, N1) and co-organized the European Mensa Annual Gathering in Belgrade in 2018.",
+    text: "I've given 10+ talks on fitness, nutrition, healthy lifestyle and mental well-being, spoken about health on national TV (RTS, N1, Studio B, Pink and others) and co-organized the European Mensa Annual Gathering in Belgrade in 2018.",
     image: {
       src: "/images/rts.webp",
       alt: "Aleksandar as a guest on RTS television",

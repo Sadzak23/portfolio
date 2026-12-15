@@ -33,11 +33,29 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Design System Library",
+    description:
+      "Comprehensive component library, build from scratch, with 50+ accessible components, extensive documentation, and theming support. Used by the whole organization.",
+    image:
+      "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=450&fit=crop",
+    techStack: ["React", "Storybook", "SCSS", "CSS Variables", "Rollup"],
+  },
+  {
     title: "Moje eSanduce",
     description:
-      "The official mobile application for the Serbian Government's eUprava portal. It serves as a secure digital mailbox for citizens to receive, view, and manage official documents, news and notifications. Currently in the final approval stage, the app is designed for high accessibility and secure communication on a nationwide scale.",
+      "The official mobile app for the Serbian Government's eUprava portal, used by over 50k active citizens. A secure digital mailbox to receive, view and manage official documents, news and notifications. I was responsible for the mobile app, which connects to eUprava's existing authentication service.",
     image: "/images/projects/esanduce.jpg",
-    techStack: ["ReactNative", "Expo", "TypeScript", "TanStackQuery", "SCSS"],
+    techStack: ["ReactNative", "Expo", "TypeScript", "TanStackQuery", "EAS"],
+    googlePlayUrl:
+      "https://play.google.com/store/apps/details?id=rs.gov.edostava",
+  },
+  {
+    title: "ePoštar - Serbian Post",
+    description:
+      "Serbian Post's electronic delivery platform with legally valid proof of receipt. It sends documents for signature, registered mail, bills to pay and personal delivery, through its own service, eUprava or email to unregistered recipients. I built the frontend of the whole system: registration, back office, the user app, the public delivery app opened from email or SMS links, and the mobile app.",
+    image: "/images/projects/epostar.webp",
+    techStack: ["React", "ReactNative", "TypeScript"],
+    liveUrl: "https://epostar.posta.rs",
   },
   {
     title: "Memo Flip - Memory game",
@@ -52,8 +70,8 @@ export const projects: Project[] = [
       "ExpoRouter",
       "EAS",
     ],
-    // TODO: replace with the real Google Play listing URL
-    googlePlayUrl: "https://play.google.com/store/apps/details?id=TODO",
+    googlePlayUrl:
+      "https://play.google.com/store/apps/details?id=com.sadzak23.memoflip",
   },
   {
     title: "Truly Yours Catering",
@@ -62,14 +80,6 @@ export const projects: Project[] = [
     image: "/images/projects/tyc.jpg",
     techStack: ["Next.js", "TypeScript", "SCSS", "Node.js", "Webpack"],
     liveUrl: "https://www.trulyyourscateringco.com",
-  },
-  {
-    title: "Design System Library",
-    description:
-      "Comprehensive component library, build from scratch, with 50+ accessible components, extensive documentation, and theming support. Used by the whole organization.",
-    image:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=450&fit=crop",
-    techStack: ["React", "Storybook", "SCSS", "CSS Variables", "Rollup"],
   },
   {
     title: "Pong game",

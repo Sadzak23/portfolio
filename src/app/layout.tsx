@@ -42,12 +42,22 @@ const personJsonLd = {
   jobTitle: "Lead Frontend Engineer",
   url: siteUrl,
   email: "mailto:alex.sadzak@gmail.com",
-  address: { "@type": "PostalAddress", addressLocality: "Belgrade", addressCountry: "RS" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Belgrade",
+    addressCountry: "RS",
+  },
   sameAs: [
     "https://www.linkedin.com/in/aleksandar-sadzak",
     "https://github.com/Sadzak23",
   ],
-  knowsAbout: ["React", "React Native", "TypeScript", "Next.js", "Design systems"],
+  knowsAbout: [
+    "React",
+    "React Native",
+    "TypeScript",
+    "Next.js",
+    "Design systems",
+  ],
 };
 
 const RootLayout = ({
@@ -61,7 +71,7 @@ const RootLayout = ({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
         <MotionProvider>{children}</MotionProvider>
       </ThemeProvider>
     </body>

@@ -11,7 +11,9 @@
   transition: all $transition-base;
   border-bottom: 1px solid transparent;
 
-  &--scrolled {
+  // Light theme: the hero photo stays dark, so the bar gets its background from the start
+  &--scrolled,
+  .light & {
     background: rgba(var(--backgroundRGB), 0.8);
     backdrop-filter: blur(20px);
     border-color: var(--line);

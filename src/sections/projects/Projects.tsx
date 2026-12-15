@@ -6,8 +6,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 export const Projects: FC = () => (
   <Section
     id="projects"
-    title="Selected work"
-    desc="Production apps for banks, government and clients."
+    title="FEATURED PROJECTS"
+    desc="A selection of projects showcasing my expertise in building scalable, performant, and user-centric applications."
   >
     <div className="projects">
       {projects.map((project, index) => (

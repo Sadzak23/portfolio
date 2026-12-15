@@ -50,26 +50,36 @@ export const traits = [
   {
     title: "Persistence",
     text: "16 years of competitive karate, with medals at European and World championships.",
-    image: { src: "/images/karate-medals.webp", alt: "Aleksandar's karate medals" },
+    image: {
+      src: "/images/karate-medals.webp",
+      alt: "Aleksandar's karate medals",
+    },
   },
   {
     title: "Leadership",
     text: "I grew a running club to 2,000+ members and ran a fitness studio with a team of 18 coaches, nutritionists, doctors and marketers, for 8 years.",
-    image: { src: "/images/tribe1.webp", alt: "Running Tribe members on a group run" },
+    image: {
+      src: "/images/tribe1.webp",
+      alt: "Running Tribe members on a group run",
+    },
   },
   {
     title: "Learning on my own",
     text: "I taught myself to code to build what my businesses needed. The first apps I shipped were for my own club and studio.",
     image: { src: "/images/coding.webp", alt: "Aleksandar coding at his desk" },
   },
-  {
-    title: "Integrity",
-    text: "When running several businesses stopped leaving room for my family, I handed them over and made engineering my full-time profession.",
-  },
+  // Hidden until there is a photo for it
+  // {
+  //   title: "Integrity",
+  //   text: "When running several businesses stopped leaving room for my family, I handed them over and made engineering my full-time profession.",
+  // },
   {
     title: "Communication",
     text: "I've spoken about health and mental well-being on national TV (RTS, N1) and co-organized the European Mensa Annual Gathering in Belgrade in 2018.",
-    image: { src: "/images/rts.webp", alt: "Aleksandar as a guest on RTS television" },
+    image: {
+      src: "/images/rts.webp",
+      alt: "Aleksandar as a guest on RTS television",
+    },
   },
 ];
 
@@ -82,4 +92,3 @@ export const sentioStack = [
   "ESP-IDF",
   "Zigbee2MQTT",
 ];
-

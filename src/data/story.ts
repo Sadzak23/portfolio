@@ -13,7 +13,7 @@ type Story = {
   variant?: "highlight";
 };
 
-export const storyShort = `My journey to becoming a Lead Frontend Developer was anything but
+export const storyShort = `My journey to becoming a Lead Frontend Engineer was anything but
                            conventional. It began on a karate mat, where sixteen years of
                            professional competition and international medals built a foundation
                            of grit and accountability. That same discipline eventually led me
@@ -23,7 +23,7 @@ export const storyShort = `My journey to becoming a Lead Frontend Developer was 
 export const story: Story[] = [
   {
     title: "Opening",
-    text: `My path to becoming a Lead Frontend Developer was not a straight line,
+    text: `My path to becoming a Lead Frontend Engineer was not a straight line,
         but every step along the way contributed to the person and engineer I am
         today.`,
   },
@@ -135,7 +135,7 @@ export const story: Story[] = [
   },
   {
     title: "Today",
-    text: `Today, I am a Lead Frontend Developer. I have found that the skills I
+    text: `Today, I am a Lead Frontend Engineer. I have found that the skills I
         cultivated as an elite athlete and business owner are just as valuable
         in code as they are on the field. The discipline to write clean code,
         the responsibility of leading a team, and the ability to communicate

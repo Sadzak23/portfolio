@@ -28,7 +28,7 @@ export const experience: Job[] = [
   },
   {
     company: "IT Corner",
-    role: "Frontend Developer",
+    role: "Frontend Engineer",
     period: "2019 – 2021",
     text: "Built parts of a Mercedes dealership CRM and service platform: customer portal, service booking and real-time parts inventory.",
   },
@@ -42,7 +42,7 @@ export const experience: Job[] = [
     company: "Running Tribe & Reborn",
     role: "Founder",
     period: "2015 – 2023",
-    text: "Built a running club to 2,000+ members with an 8-person management team, and ran a fitness studio with a team of 18.",
+    text: "Ran a running club and a fitness studio, where I learned to lead people long before I led developers.",
   },
 ];
 
@@ -58,7 +58,7 @@ export const traits = [
   },
   {
     title: "Leadership",
-    text: "I grew a running club to 2,000+ members and ran a fitness studio with a team of 18 coaches, nutritionists, doctors and marketers, for 8 years. For 7 years I also coordinated the Sport SIG (special interest group) of Mensa Serbia.",
+    text: "I grew a running club to 2,000+ members and ran a fitness studio with a team of 18 coaches, nutritionists, doctors and marketers, for 8 years. For 5 years I also coordinated the Sport SIG (special interest group) of Mensa Serbia.",
     images: [
       { src: "/images/tribe1.webp", alt: "Running Tribe members on a group run" },
       { src: "/images/reborn.webp", alt: "Reborn training" },

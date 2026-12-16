@@ -8,6 +8,8 @@
     margin: 0 auto;
     display: grid;
     gap: 3rem;
+    // The form and card slide in from the sides; keep that from widening the page on phones
+    overflow-x: clip;
 
     @include lg {
       grid-template-columns: 7fr 5fr;

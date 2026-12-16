@@ -37,6 +37,20 @@
     color: var(--foreground);
   }
 
+  &__offer {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    dt {
+      font-weight: 600;
+      color: var(--primary-text);
+    }
+    dd {
+      margin: 0.125rem 0 0;
+      color: var(--foregroundAlt);
+    }
+  }
+
   &__info-text {
     margin-bottom: 1.5rem;
     color: var(--foregroundAlt);

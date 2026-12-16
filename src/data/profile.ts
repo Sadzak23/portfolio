@@ -28,7 +28,7 @@ export const experience: Job[] = [
   },
   {
     company: "IT Corner",
-    role: "Frontend Developer",
+    role: "Frontend Engineer",
     period: "2019 – 2021",
     text: "Built parts of a Mercedes dealership CRM and service platform: customer portal, service booking and real-time parts inventory.",
   },
@@ -42,31 +42,43 @@ export const experience: Job[] = [
     company: "Running Tribe & Reborn",
     role: "Founder",
     period: "2015 – 2023",
-    text: "Built a running club to 2,000+ members with an 8-person management team, and ran a fitness studio with a team of 18.",
+    text: "Ran a running club and a fitness studio, where I learned to lead people long before I led developers.",
   },
 ];
 
 export const traits = [
   {
     title: "Persistence",
-    text: "16 years of competitive karate, with medals at European and World championships.",
-    image: {
-      src: "/images/karate-medals.webp",
-      alt: "Aleksandar's karate medals",
-    },
+    text: "16 years of competitive karate, with medals at European and World championships. Then 100+ finished races, from 10K to half and full marathons, with a few wins along the way.",
+    images: [
+      { src: "/images/karate-medals.webp", alt: "Aleksandar's karate medals" },
+      { src: "/images/phuket-win.webp", alt: "Winning a race" },
+      { src: "/images/medals.webp", alt: "A wall of race medals" },
+    ],
   },
   {
     title: "Leadership",
-    text: "I grew a running club to 2,000+ members and ran a fitness studio with a team of 18 coaches, nutritionists, doctors and marketers, for 8 years. For 7 years I also coordinated the Sport SIG (special interest group) of Mensa Serbia.",
-    image: {
-      src: "/images/tribe1.webp",
-      alt: "Running Tribe members on a group run",
-    },
+    text: "I grew a running club to 2,000+ members and ran a fitness studio with a team of 18 coaches, nutritionists, doctors and marketers, for 8 years. For 5 years I also coordinated the Sport SIG (special interest group) of Mensa Serbia.",
+    images: [
+      { src: "/images/tribe1.webp", alt: "Running Tribe members on a group run" },
+      { src: "/images/reborn.webp", alt: "Reborn training" },
+    ],
+  },
+  {
+    title: "Split-second decisions",
+    text: "High-adrenaline sports taught me to stay focused and decide fast when the pressure is real.",
+    images: [
+      { src: "/images/snowboard.webp", alt: "Aleksandar with his snowboard in the mountains" },
+      { src: "/images/skydive.webp", alt: "Aleksandar on a skydive by an airplane" },
+    ],
   },
   {
     title: "Learning on my own",
     text: "I taught myself to code to build what my businesses needed. The first apps I shipped were for my own club and studio.",
-    image: { src: "/images/coding.webp", alt: "Aleksandar coding at his desk" },
+    images: [
+      { src: "/images/coding.webp", alt: "Aleksandar coding at his desk" },
+      { src: "/images/crafting1.webp", alt: "Aleksandar soldering electronics at his workbench" },
+    ],
   },
   // Hidden until there is a photo for it
   // {
@@ -76,10 +88,11 @@ export const traits = [
   {
     title: "Communication",
     text: "I've given 10+ talks on fitness, nutrition, healthy lifestyle and mental well-being, spoken about health on national TV (RTS, N1, Studio B, Pink and others) and co-organized the European Mensa Annual Gathering in Belgrade in 2018.",
-    image: {
-      src: "/images/rts.webp",
-      alt: "Aleksandar as a guest on RTS television",
-    },
+    images: [
+      { src: "/images/rts.webp", alt: "Aleksandar as a guest on RTS television" },
+      { src: "/images/N1.webp", alt: "Aleksandar as a guest on N1 television" },
+      { src: "/images/pink.webp", alt: "Aleksandar as a guest on Pink television" },
+    ],
   },
 ];
 

@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, type FC } from "react";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { bebasNeue } from "@/utils/fonts";
 import { traits } from "@/data/profile";
 import { AboutModal } from "@/sections/about/AboutModal";
+import { TraitPhotos } from "@/sections/about/TraitPhotos";
 
 export const About: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,19 +28,7 @@ export const About: FC = () => {
           <li key={t.title} className="trait">
             <h3 className={`trait__title ${bebasNeue.className}`}>{t.title}</h3>
             <p className="trait__text">{t.text}</p>
-            {t.image ? (
-              <div className="trait__media">
-                <Image
-                  src={t.image.src}
-                  alt={t.image.alt}
-                  width={480}
-                  height={320}
-                  sizes="(min-width: 1024px) 240px, 100vw"
-                />
-              </div>
-            ) : (
-              <div className="trait__media trait__media--empty" aria-hidden />
-            )}
+            <TraitPhotos photos={t.images} label={t.title} />
           </li>
         ))}
       </ul>

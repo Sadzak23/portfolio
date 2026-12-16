@@ -86,7 +86,7 @@ export const ContactContent: FC = () => {
           <TextareaInput
             label="Message"
             id="message"
-            placeholder="Tell me about your project..."
+            placeholder="The role or the project, in a few lines"
             value={formData.message}
             onChange={handleChange}
           />
@@ -109,12 +109,21 @@ export const ContactContent: FC = () => {
         className="contact__info"
       >
         <div className="contact__info-card">
-          <h3 className="contact__info-title">Let's Build Something</h3>
-          <p className="contact__info-text">
-            I'm currently open to new opportunities and exciting projects.
-            Whether you need a lead developer, technical consultant, or just
-            want to chat about React architecture—reach out!
-          </p>
+          <h3 className="contact__info-title">What I&apos;m open to</h3>
+          <dl className="contact__offer">
+            <div>
+              <dt>Full-time</dt>
+              <dd>Lead or Senior Frontend, remote (CET hours) or Belgrade</dd>
+            </div>
+            <div>
+              <dt>Freelance</dt>
+              <dd>
+                React, Next.js and React Native apps, from first version to
+                release
+              </dd>
+            </div>
+          </dl>
+          <p className="contact__info-text">I reply within a day.</p>
 
           {/* Social Links */}
           <div className="flex gap-3">

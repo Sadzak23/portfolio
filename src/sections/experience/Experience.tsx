@@ -18,8 +18,8 @@ export const Experience: FC = () => {
       <div className="experience__intro">
         <h2>Experience</h2>
         <p>
-          Ten years of writing code that people use every day, seven of them in
-          product teams, most recently for banks and government.
+          From apps for my own running club to leading the frontend of an
+          enterprise platform.
         </p>
       </div>
 

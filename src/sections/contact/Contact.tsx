@@ -5,9 +5,8 @@ import { ContactContent } from "@/sections/contact/ContactContent";
 export const Contact: FC = () => (
   <Section
     id="contact"
-    title="LET'S CONNECT"
-    preHeadline="GET IN TOUCH"
-    desc="Have a project in mind or want to discuss opportunities? I'd love to hear from you."
+    title="Let's talk"
+    desc="A Lead or Senior Frontend role, or a React / React Native project. Tell me what you're building."
   >
     <ContactContent />
   </Section>

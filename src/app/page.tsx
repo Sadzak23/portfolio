@@ -19,10 +19,10 @@ const Home = () => (
     <main id="main">
       <Hero />
       <Experience />
-      <Sentio />
       <Projects />
       <Approach />
       <About />
+      <Sentio />
       <Contact />
     </main>
     <Footer />

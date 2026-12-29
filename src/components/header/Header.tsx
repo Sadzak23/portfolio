@@ -2,9 +2,9 @@
 
 import { useState, useEffect, type FC } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
-import { cv } from "@/data/documents";
+import { CvButton } from "@/components/CvButton";
 
 const navLinks = [
   { label: "Experience", href: "#experience" },
@@ -55,9 +55,7 @@ export const Header: FC = () => {
           </ul>
 
           <div className="nav__actions">
-            <a href={cv} download className="button outlined s nav__cv-btn">
-              CV <Download aria-hidden />
-            </a>
+            <CvButton size="s" className="nav__cv-btn" />
             <button
               className="nav__mobile-toggle"
               onClick={() => setIsMobileMenuOpen(true)}
@@ -102,9 +100,7 @@ export const Header: FC = () => {
               </a>
             ))}
 
-            <a href={cv} download className="button solid m">
-              Download CV <Download aria-hidden />
-            </a>
+            <CvButton variant="solid" />
           </motion.div>
         )}
       </AnimatePresence>

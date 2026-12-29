@@ -1,1 +1,1 @@
-export const cv = "/Aleksandar Sadzak Resume.pdf";
+export const cv = encodeURI("/Aleksandar-Sadzak-CV.pdf");

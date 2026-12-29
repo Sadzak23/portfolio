@@ -1,0 +1,58 @@
+@use "@/styles/variables" as *;
+
+// One split button: the main part opens the CV, the icon part downloads it
+.cv-button {
+  display: flex;
+  width: fit-content;
+  border-radius: $radius-lg;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+  transition: transform $transition-base;
+
+  &:active {
+    transform: translateY(2px);
+  }
+
+  &:has(.s) {
+    border-radius: $radius-md;
+  }
+
+  // The wrapper carries the shadow and the press, so both parts move as one
+  .button.button {
+    position: relative;
+    box-shadow: none;
+
+    &:active {
+      transform: none;
+    }
+    &:focus-visible {
+      z-index: 1;
+    }
+    &:first-child {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right: 0;
+    }
+    &:last-child {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    &.m:first-child {
+      padding-right: 1.5rem;
+    }
+    // The divider between the parts
+    &.solid:last-child {
+      border-left-color: rgba(51, 51, 51, 0.35);
+    }
+  }
+
+  .cv-button__download.cv-button__download {
+    padding: 0;
+
+    &.s {
+      width: 2.5rem;
+    }
+    &.m {
+      width: 3rem;
+    }
+  }
+}

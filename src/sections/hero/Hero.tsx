@@ -3,9 +3,9 @@
 import { useRef, type FC } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { bebasNeue } from "@/utils/fonts";
-import { cv } from "@/data/documents";
+import { CvButton } from "@/components/CvButton";
 import { proof } from "@/data/profile";
 
 
@@ -59,9 +59,7 @@ export const Hero: FC = () => {
             <a href="#experience" className="button solid m">
               See my work <ArrowDown aria-hidden />
             </a>
-            <a href={cv} download className="button outlined m">
-              Download CV <Download aria-hidden />
-            </a>
+            <CvButton />
           </div>
         </div>
       </div>

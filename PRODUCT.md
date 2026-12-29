@@ -53,7 +53,7 @@ Visitors arrive from a job application, LinkedIn profile or a recruiter's messag
 - **Fun projects for his kids:** small games and tools, Memory Game and Pong so far (built without AI or libraries); more to be added.
 - **Experience framing (his choice):** 10 years of programming (since 2016, starting with production apps for his own clubs) and 7 years of professional experience in companies (since 2019).
 - This portfolio.
-- Photos in `public/images/` (hero portrait, karate medals, Running Tribe, TV appearances RTS and N1, guitar, snowboard, coding); project images in `public/images/projects/`; CV at `public/Aleksandar Sadzak Resume.pdf`.
+- Photos in `public/images/` (hero portrait, karate medals, Running Tribe, TV appearances RTS and N1, guitar, snowboard, coding); project images in `public/images/projects/`; CV at `public/Aleksandar-Sadzak-CV.pdf`.
 - Absent, do not fabricate: testimonials, client quotes, Lighthouse scores (not yet measured), metrics beyond those above.
 
 ## Product Principles

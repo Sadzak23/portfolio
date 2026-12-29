@@ -41,7 +41,7 @@ const personJsonLd = {
   name: "Aleksandar Sadžak",
   jobTitle: "Lead Frontend Engineer",
   url: siteUrl,
-  email: "mailto:alex.sadzak@gmail.com",
+  email: "mailto:sadzak23@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Belgrade",

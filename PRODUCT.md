@@ -31,7 +31,7 @@ Visitors arrive from a job application, LinkedIn profile or a recruiter's messag
 
 - Existing Next.js 16 App Router site, SCSS with CSS variables, framer-motion, next-themes (light/dark), nodemailer contact API route. Hosted on Vercel.
 - Content language: English.
-- Contact email on the site: alex.sadzak@gmail.com.
+- Contact email on the site: sadzak23@gmail.com.
 - Projects section will be reworked into case studies in a later step.
 - Open: name, stack and visuals for the smart home project (see Evidence).
 

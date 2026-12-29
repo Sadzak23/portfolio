@@ -1,1 +1,1 @@
-export const cv = "/Aleksandar-Sadzak-CV.pdf";
+export const cv = "/Aleksandar Sadzak Resume.pdf";

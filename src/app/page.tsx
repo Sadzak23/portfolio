@@ -3,7 +3,6 @@ import { Footer } from "@/components/Footer";
 import { ThemeBtn } from "@/components/ThemeBtn";
 import { Hero } from "@/sections/hero/Hero";
 import { Experience } from "@/sections/experience/Experience";
-import { Sentio } from "@/sections/sentio/Sentio";
 import { Projects } from "@/sections/projects/Projects";
 import { Approach } from "@/sections/approach/Approach";
 import { About } from "@/sections/about/About";
@@ -22,7 +21,6 @@ const Home = () => (
       <Projects />
       <Approach />
       <About />
-      <Sentio />
       <Contact />
     </main>
     <Footer />

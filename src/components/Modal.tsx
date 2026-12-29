@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type FC, type ReactNode } from "react";
 import { Button } from "@/components/Button";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import clsx from "clsx";
 
 interface Props {
   isOpen: boolean;
@@ -11,6 +12,8 @@ interface Props {
   title: string;
   description: string;
   children?: ReactNode;
+  /** App demo: wide on desktop, fullscreen on phones, no footer */
+  variant?: "demo";
 }
 
 export const Modal: FC<Props> = ({
@@ -19,6 +22,7 @@ export const Modal: FC<Props> = ({
   title,
   description,
   children,
+  variant,
 }) => {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -62,7 +66,7 @@ export const Modal: FC<Props> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="modal__container"
+            className={clsx("modal__container", variant && `modal__container--${variant}`)}
           >
             <div className="modal__header">
               <div className="flex center column">
@@ -84,9 +88,11 @@ export const Modal: FC<Props> = ({
 
             <div className="modal__body">{children}</div>
 
-            <div className="modal__footer">
-              <Button label="Close" onClick={onClose} variant="outlined" size="s" />
-            </div>
+            {variant !== "demo" && (
+              <div className="modal__footer">
+                <Button label="Close" onClick={onClose} variant="outlined" size="s" />
+              </div>
+            )}
           </motion.div>
         </>
       )}

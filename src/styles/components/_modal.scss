@@ -29,6 +29,51 @@
     border-color: rgba(var(--primaryRGB), 0.2);
     overflow: hidden;
     overscroll-behavior: none;
+
+    // App demo: a wide popup, fullscreen on phones (either orientation)
+    &--demo {
+      max-width: 72rem;
+
+      .modal__header {
+        padding: 1rem 4rem;
+      }
+      .modal__title {
+        font-size: 1.75rem;
+      }
+      .modal__subtitle {
+        letter-spacing: normal;
+        font-size: 0.8125rem;
+        text-align: center;
+        color: var(--foregroundAlt);
+      }
+      .modal__body {
+        padding: 0;
+        // The app's own background, so a tall screen has no seam below it
+        background: #15171a;
+        overscroll-behavior: contain;
+      }
+
+      @media (max-width: #{$breakpoint-md - 1px}), (max-height: 500px) {
+        inset: 0;
+        transform: none !important;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+
+        .modal__header {
+          padding-block: 0.75rem;
+        }
+        .modal__close {
+          top: 0.75rem;
+          right: 0.75rem;
+          width: 2.75rem;
+          height: 2.75rem;
+        }
+      }
+    }
   }
 
   &__close {

@@ -6,6 +6,8 @@ export type Project = {
   liveUrl?: string;
   sourceUrl?: string;
   googlePlayUrl?: string;
+  /** Interactive demo that opens in a popup */
+  demo?: "sentio";
 };
 
 export const projects: Project[] = [
@@ -47,6 +49,22 @@ export const projects: Project[] = [
     image:
       "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=450&fit=crop",
     techStack: ["React", "Storybook", "SCSS", "CSS Variables", "Rollup"],
+  },
+  {
+    title: "Sentio Home",
+    description:
+      "A smart home system I design end to end, used every day in several homes by my family and friends. A React Native app with a wall-tablet kiosk mode, climate, vacuum and weather control and an automation editor, all talking to Home Assistant in real time. Plus my own ESP32 devices: a Zigbee presence sensor with mmWave radar and a camera streamer.",
+    image: "/images/projects/sentio.webp",
+    techStack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Zustand",
+      "Home Assistant WebSocket API",
+      "ESP-IDF",
+      "Zigbee2MQTT",
+    ],
+    demo: "sentio",
   },
   {
     title: "Memo Flip - Memory game",

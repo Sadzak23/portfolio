@@ -10,7 +10,6 @@ const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Work", href: "#projects" },
   { label: "About", href: "#about" },
-  { label: "Sentio", href: "#sentio" },
   { label: "Contact", href: "#contact" },
 ];
 

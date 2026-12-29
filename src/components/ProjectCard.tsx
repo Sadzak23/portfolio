@@ -2,7 +2,7 @@
 
 import type { FC } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Play } from "lucide-react";
+import { ExternalLink, Github, MonitorPlay, Play } from "lucide-react";
 
 interface ProjectCardProps {
   title: string;
@@ -12,6 +12,7 @@ interface ProjectCardProps {
   liveUrl?: string;
   sourceUrl?: string;
   googlePlayUrl?: string;
+  onDemo?: () => void;
   index: number;
 }
 
@@ -23,6 +24,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({
   liveUrl,
   sourceUrl,
   googlePlayUrl,
+  onDemo,
   index,
 }) => (
   <motion.div
@@ -60,6 +62,11 @@ export const ProjectCard: FC<ProjectCardProps> = ({
           <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="button solid s">
             Live <ExternalLink aria-hidden />
           </a>
+        )}
+        {onDemo && (
+          <button type="button" onClick={onDemo} aria-haspopup="dialog" className="button solid s">
+            Demo <MonitorPlay aria-hidden />
+          </button>
         )}
         {googlePlayUrl && (
           <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" className="button solid s">

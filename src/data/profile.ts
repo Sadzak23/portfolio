@@ -95,13 +95,3 @@ export const traits = [
     ],
   },
 ];
-
-export const sentioStack = [
-  "React Native",
-  "Expo",
-  "TypeScript",
-  "Zustand",
-  "Home Assistant WebSocket API",
-  "ESP-IDF",
-  "Zigbee2MQTT",
-];
